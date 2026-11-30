@@ -1,0 +1,8 @@
+export const FLOORS=100;
+export const capacity=budget=>budget*(budget+1)/2;
+export function optimalDrops(height){if(!Number.isInteger(height)||height<0)throw Error('Height must be a nonnegative integer');let d=Math.floor((Math.sqrt(8*height+1)-1)/2);return capacity(d)>=height?d:d+1;}
+export function checkpoints(width,shrinking=false,height=100){const stops=[];let floor=0;while(floor<height){floor=Math.min(height,floor+width);stops.push(floor);if(shrinking)width=Math.max(1,width-1);}return stops;}
+export const strategies={equal:{name:'Equal jumps of 10',floors:checkpoints(10)},shrinking:{name:'Shrinking sections',floors:checkpoints(optimalDrops(FLOORS),true)}};
+export function observe(state,floor,broken){if(!Number.isInteger(floor)||floor<=state.low||floor>state.high||state.eggs===0)throw Error('Choose an untested floor inside the possible range.');return {low:broken?state.low:floor,high:broken?floor-1:state.high,eggs:state.eggs-(broken?1:0)};}
+export function simulate(answer,key,height=FLOORS){if(!Number.isInteger(answer)||answer<0||answer>height||!strategies[key])throw Error('Invalid scenario');let state={low:0,high:height,eggs:2},history=[],index=0;const stops=key==='equal'?checkpoints(10,false,height):checkpoints(optimalDrops(height),true,height);while(state.low!==state.high){const phase=state.eggs===1?'One-egg search':'Checkpoint',floor=state.eggs===1?state.low+1:stops[index++],broken=floor>answer;state=observe(state,floor,broken);history.push({floor,broken,phase,...state});}return history;}
+export const worst=key=>Math.max(...Array.from({length:FLOORS+1},(_,answer)=>simulate(answer,key).length));

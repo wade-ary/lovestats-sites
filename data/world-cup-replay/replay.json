@@ -1,0 +1,628 @@
+{
+  "dates": [
+    "2026-07-08",
+    "2026-07-19",
+    "2026-11-17"
+  ],
+  "teams": [
+    {
+      "team": "France",
+      "original": [
+        0.1287148847231301,
+        0.112184181546345,
+        0.1046056970607779
+      ],
+      "competitive_november": 0.11048597255251977,
+      "autumn": [
+        {
+          "date": "2026-09-25",
+          "home": "Turkey",
+          "away": "France",
+          "home_score": 0,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-28",
+          "home": "Belgium",
+          "away": "France",
+          "home_score": 0,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-02",
+          "home": "France",
+          "away": "Italy",
+          "home_score": 1,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-05",
+          "home": "France",
+          "away": "Belgium",
+          "home_score": 4,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-12",
+          "home": "Italy",
+          "away": "France",
+          "home_score": 3,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-15",
+          "home": "France",
+          "away": "Turkey",
+          "home_score": 2,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "Morocco",
+      "original": [
+        0.1123038682228935,
+        0.0972526607539118,
+        0.0891043475030127
+      ],
+      "competitive_november": 0.09745701803939477,
+      "autumn": [
+        {
+          "date": "2026-09-25",
+          "home": "Morocco",
+          "away": "Gabon",
+          "home_score": 2,
+          "away_score": 0,
+          "competition": "African Cup of Nations qualification",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-29",
+          "home": "Lesotho",
+          "away": "Morocco",
+          "home_score": 0,
+          "away_score": 2,
+          "competition": "African Cup of Nations qualification",
+          "neutral": true,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-04",
+          "home": "Morocco",
+          "away": "Mali",
+          "home_score": 1,
+          "away_score": 1,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-13",
+          "home": "Morocco",
+          "away": "Niger",
+          "home_score": 5,
+          "away_score": 1,
+          "competition": "African Cup of Nations qualification",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-17",
+          "home": "Morocco",
+          "away": "Niger",
+          "home_score": 1,
+          "away_score": 0,
+          "competition": "African Cup of Nations qualification",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "Spain",
+      "original": [
+        0.1841621195457866,
+        0.2222751230053854,
+        0.1902742150897886
+      ],
+      "competitive_november": 0.20993623550688573,
+      "autumn": [
+        {
+          "date": "2026-09-26",
+          "home": "England",
+          "away": "Spain",
+          "home_score": 2,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-29",
+          "home": "Spain",
+          "away": "Croatia",
+          "home_score": 4,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-03",
+          "home": "Spain",
+          "away": "Czech Republic",
+          "home_score": 3,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-06",
+          "home": "Croatia",
+          "away": "Spain",
+          "home_score": 1,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-12",
+          "home": "Czech Republic",
+          "away": "Spain",
+          "home_score": 0,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-15",
+          "home": "Spain",
+          "away": "England",
+          "home_score": 2,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "Belgium",
+      "original": [
+        0.104769845650293,
+        0.095196387736426,
+        0.0931955048352189
+      ],
+      "competitive_november": 0.08514336109841879,
+      "autumn": [
+        {
+          "date": "2026-09-25",
+          "home": "Italy",
+          "away": "Belgium",
+          "home_score": 0,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-28",
+          "home": "Belgium",
+          "away": "France",
+          "home_score": 0,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-02",
+          "home": "Belgium",
+          "away": "Turkey",
+          "home_score": 3,
+          "away_score": 0,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-05",
+          "home": "France",
+          "away": "Belgium",
+          "home_score": 4,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-12",
+          "home": "Turkey",
+          "away": "Belgium",
+          "home_score": 1,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-15",
+          "home": "Belgium",
+          "away": "Italy",
+          "home_score": 4,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "Norway",
+      "original": [
+        0.1312382117579162,
+        0.1106070815992279,
+        0.0735937387059311
+      ],
+      "competitive_november": 0.09095379827088233,
+      "autumn": [
+        {
+          "date": "2026-09-24",
+          "home": "Norway",
+          "away": "Denmark",
+          "home_score": 3,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-27",
+          "home": "Norway",
+          "away": "Portugal",
+          "home_score": 1,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-01",
+          "home": "Wales",
+          "away": "Norway",
+          "home_score": 2,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-04",
+          "home": "Portugal",
+          "away": "Norway",
+          "home_score": 2,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-14",
+          "home": "Norway",
+          "away": "Wales",
+          "home_score": 3,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-17",
+          "home": "Denmark",
+          "away": "Norway",
+          "home_score": 2,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "England",
+      "original": [
+        0.1020783380409699,
+        0.1207525214344534,
+        0.1643124961911899
+      ],
+      "competitive_november": 0.20823997655510842,
+      "autumn": [
+        {
+          "date": "2026-09-26",
+          "home": "England",
+          "away": "Spain",
+          "home_score": 2,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-29",
+          "home": "Czech Republic",
+          "away": "England",
+          "home_score": 0,
+          "away_score": 2,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-03",
+          "home": "Croatia",
+          "away": "England",
+          "home_score": 0,
+          "away_score": 7,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-06",
+          "home": "England",
+          "away": "Czech Republic",
+          "home_score": 3,
+          "away_score": 0,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-12",
+          "home": "England",
+          "away": "Croatia",
+          "home_score": 2,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-15",
+          "home": "Spain",
+          "away": "England",
+          "home_score": 2,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "Argentina",
+      "original": [
+        0.1651355307574062,
+        0.1820269122554061,
+        0.2069033635113376
+      ],
+      "competitive_november": 0.10720059571271967,
+      "autumn": [
+        {
+          "date": "2026-09-30",
+          "home": "Argentina",
+          "away": "Bolivia",
+          "home_score": 4,
+          "away_score": 0,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-01",
+          "home": "Argentina",
+          "away": "Bolivia",
+          "home_score": 4,
+          "away_score": 0,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-03",
+          "home": "Argentina",
+          "away": "Burkina Faso",
+          "home_score": 7,
+          "away_score": 0,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-06",
+          "home": "Argentina",
+          "away": "Benin",
+          "home_score": 3,
+          "away_score": 0,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-13",
+          "home": "Argentina",
+          "away": "Uruguay",
+          "home_score": 1,
+          "away_score": 2,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-17",
+          "home": "Argentina",
+          "away": "Costa Rica",
+          "home_score": 7,
+          "away_score": 0,
+          "competition": "Friendly",
+          "neutral": false,
+          "friendly": true,
+          "in_model": true
+        }
+      ]
+    },
+    {
+      "team": "Switzerland",
+      "original": [
+        0.0715972013016042,
+        0.0597051316688441,
+        0.0780106371027429
+      ],
+      "competitive_november": 0.0905830422640704,
+      "autumn": [
+        {
+          "date": "2026-09-26",
+          "home": "North Macedonia",
+          "away": "Switzerland",
+          "home_score": 0,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-09-29",
+          "home": "Scotland",
+          "away": "Switzerland",
+          "home_score": 0,
+          "away_score": 3,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-03",
+          "home": "Switzerland",
+          "away": "Slovenia",
+          "home_score": 2,
+          "away_score": 1,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-10-06",
+          "home": "Switzerland",
+          "away": "North Macedonia",
+          "home_score": 3,
+          "away_score": 0,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-13",
+          "home": "Slovenia",
+          "away": "Switzerland",
+          "home_score": 0,
+          "away_score": 0,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        },
+        {
+          "date": "2026-11-16",
+          "home": "Switzerland",
+          "away": "Scotland",
+          "home_score": 4,
+          "away_score": 0,
+          "competition": "UEFA Nations League",
+          "neutral": false,
+          "friendly": false,
+          "in_model": true
+        }
+      ]
+    }
+  ],
+  "matches": 2840,
+  "holdout": {
+    "matches": 272,
+    "model_log_loss": 0.9920060621082136,
+    "baseline_log_loss": 1.0449000500231893,
+    "start": "2026-01-01",
+    "end": "2026-06-10"
+  },
+  "source_sha256": {
+    "world-cup-replay.ipynb": "7c3af2618e78a5ef8a4c199f294fd30859dfcf3c1838dc8d925654c84444def6",
+    "title-chances.csv": "ee6a9a04fdcc9f4601e9fd10802ae7b66bded0a68fd4352d51126122f675c94c",
+    "results.csv": "b86c2d7494d4a4fc8436c911e96790d7c378b335986a1e2d35983f8277aa3ae9",
+    "shootouts.csv": "64b6dcdc95bf75eb899d03e7caccaf8c13e1833e5b14aec2bca9f04688f927f4"
+  }
+}

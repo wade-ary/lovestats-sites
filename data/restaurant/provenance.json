@@ -1,0 +1,9 @@
+{
+  "source": "https://www.ocf.berkeley.edu/~jmagruder/Anderson%20and%20Magruder.pdf",
+  "sha256": "55743b2e01cb6bd7b29c2f0e74192a098c52fce4f6a67dcd4eb5de07c67f16d5",
+  "page": 31,
+  "panel": "Figure 2, bottom, cutoff 4.25",
+  "method": "Vector dot bounding-box centers calibrated to x ticks 3.8 and 4.4 and y ticks 0 and .8. Approximate plotted values, not raw observations. No fitted lines.",
+  "transformation": "100 * (1 - availability)",
+  "points": 17
+}

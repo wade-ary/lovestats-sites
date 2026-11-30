@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "offer_min": 0,
+  "offer_max": 150,
+  "default_buyers": 5,
+  "policy": [
+    {
+      "buyers_including_current": 1,
+      "pass_value": null,
+      "minimum_accept": 0,
+      "expected_before_offer": 75.0
+    },
+    {
+      "buyers_including_current": 2,
+      "pass_value": 75.0,
+      "minimum_accept": 75,
+      "expected_before_offer": 93.87417218543047
+    },
+    {
+      "buyers_including_current": 3,
+      "pass_value": 93.87417218543047,
+      "minimum_accept": 94,
+      "expected_before_offer": 104.49120652602956
+    },
+    {
+      "buyers_including_current": 4,
+      "pass_value": 104.49120652602956,
+      "minimum_accept": 105,
+      "expected_before_offer": 111.50050784922585
+    },
+    {
+      "buyers_including_current": 5,
+      "pass_value": 111.50050784922585,
+      "minimum_accept": 112,
+      "expected_before_offer": 116.53680052392912
+    },
+    {
+      "buyers_including_current": 6,
+      "pass_value": 116.53680052392912,
+      "minimum_accept": 117,
+      "expected_before_offer": 120.35632888277951
+    },
+    {
+      "buyers_including_current": 7,
+      "pass_value": 120.35632888277951,
+      "minimum_accept": 121,
+      "expected_before_offer": 123.36500526368424
+    },
+    {
+      "buyers_including_current": 8,
+      "pass_value": 123.36500526368424,
+      "minimum_accept": 124,
+      "expected_before_offer": 125.80305068011157
+    },
+    {
+      "buyers_including_current": 9,
+      "pass_value": 125.80305068011157,
+      "minimum_accept": 126,
+      "expected_before_offer": 127.82241315029177
+    },
+    {
+      "buyers_including_current": 10,
+      "pass_value": 127.82241315029177,
+      "minimum_accept": 128,
+      "expected_before_offer": 129.52495949163804
+    }
+  ],
+  "worked_example": [
+    100,
+    95,
+    90,
+    90,
+    40
+  ],
+  "reveal_offer": 85,
+  "final_buyer_mean": 75,
+  "human_thresholds": [
+    {
+      "starting_buyers": 2,
+      "buyer_number": 1,
+      "participants": 23,
+      "mean_cutoff": 79.28
+    },
+    {
+      "starting_buyers": 5,
+      "buyer_number": 4,
+      "participants": 21,
+      "mean_cutoff": 90.42
+    },
+    {
+      "starting_buyers": 10,
+      "buyer_number": 9,
+      "participants": 20,
+      "mean_cutoff": 93.5
+    }
+  ],
+  "human_units": "study points",
+  "figure": "https://doi.org/10.1371/journal.pcbi.1009633.g003",
+  "paper": "https://doi.org/10.1371/journal.pcbi.1009633"
+}
