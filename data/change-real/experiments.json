@@ -3539,6 +3539,88 @@
           "mc_low_pct": 4.7259212048,
           "mc_high_pct": 5.3313543588
         }
+      ],
+      "power_grid": [
+        {
+          "n_per_group": 30,
+          "within_group_sd": 3,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 19622,
+          "rate_pct": 98.11,
+          "mc_low_pct": 97.91183206064716,
+          "mc_high_pct": 98.28969023003445
+        },
+        {
+          "n_per_group": 30,
+          "within_group_sd": 10,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 4075,
+          "rate_pct": 20.375,
+          "mc_low_pct": 19.822492094454862,
+          "mc_high_pct": 20.938886041869335
+        },
+        {
+          "n_per_group": 60,
+          "within_group_sd": 3,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 19998,
+          "rate_pct": 99.99,
+          "mc_low_pct": 99.96354263863793,
+          "mc_high_pct": 99.99725759647274
+        },
+        {
+          "n_per_group": 60,
+          "within_group_sd": 10,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 7504,
+          "rate_pct": 37.52,
+          "mc_low_pct": 36.85143745217083,
+          "mc_high_pct": 38.19335576778954
+        },
+        {
+          "n_per_group": 90,
+          "within_group_sd": 3,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 20000,
+          "rate_pct": 100.0,
+          "mc_low_pct": 99.98079639438954,
+          "mc_high_pct": 100.0
+        },
+        {
+          "n_per_group": 90,
+          "within_group_sd": 10,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 10704,
+          "rate_pct": 53.52,
+          "mc_low_pct": 52.82815748756452,
+          "mc_high_pct": 54.21049057860051
+        },
+        {
+          "n_per_group": 120,
+          "within_group_sd": 3,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 20000,
+          "rate_pct": 100.0,
+          "mc_low_pct": 99.98079639438954,
+          "mc_high_pct": 100.0
+        },
+        {
+          "n_per_group": 120,
+          "within_group_sd": 10,
+          "method": "One ANOVA",
+          "repetitions": 20000,
+          "rejections": 13320,
+          "rate_pct": 66.6,
+          "mc_low_pct": 65.9432199381264,
+          "mc_high_pct": 67.25040446481091
+        }
       ]
     },
     {
