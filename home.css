@@ -1,5 +1,6 @@
 /* Homepage-only composition; experiment pages keep their existing layouts. */
-.home-masthead{max-width:1280px;margin:auto;padding:38px 48px 32px}
+.home-masthead{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;max-width:1280px;margin:auto;padding:38px 48px 32px}
+.github-projects{font-size:14px;font-weight:600;text-underline-offset:3px}
 .home-masthead h1{margin:0;line-height:1}
 .home-masthead .brand{font-size:34px}
 .home-masthead .brand i{font-size:36px}
