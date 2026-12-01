@@ -7,4 +7,6 @@
 .gallery .card-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .gallery .card-copy h2{margin-top:0}
 .gallery .experiment-list{padding-bottom:65px}
+.gallery .experiment-list > .experiment-card{margin-block:0}
+.gallery .experiment-card + .experiment-card{margin-top:24px}
 @media(max-width:600px){.home-masthead{padding:28px 22px 25px}.home-masthead .brand{font-size:30px}.home-masthead .brand i{font-size:32px}.gallery .experiment-list{padding-bottom:40px}}
