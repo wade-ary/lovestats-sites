@@ -1,0 +1,30 @@
+.mystery {max-width:1080px;padding-bottom:64px}
+.mystery header {padding:48px 0 14px}
+.mystery section {border-top:1px solid var(--line);padding:26px 0}
+.mystery button,.mystery select {min-height:44px;padding:8px 14px;border:1px solid #9caf9d;border-radius:6px;background:var(--paper);color:var(--green);font:inherit}
+#sleeves {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sleeve {border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0;padding:12px;background:#edf1e8}
+.mystery .sealed,.sleeve-art {color:var(--acid);background:repeating-radial-gradient(circle at 80% 90%,transparent 0 9px,#ffffff18 10px 11px),var(--green)}
+.mystery .sealed {width:100%;aspect-ratio:1;display:grid;place-content:center;text-align:center;gap:6px}
+.sealed b {font:italic 40px Georgia}
+.sleeve small,.song small {display:block}
+.sleeve p {margin:7px 0}
+.sleeve.gem {background:#e8efd4}
+.mystery a {overflow-wrap:anywhere}
+.mystery .links {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.links a {font-size:14px}
+#finds {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.song {padding:12px;border:1px solid var(--line);border-radius:8px}
+#player iframe {display:block;width:100%;max-width:600px;border:0;margin-top:16px}
+.mystery summary {cursor:pointer;font-weight:bold;color:var(--green);padding:12px 0}
+.mystery h3 {margin:22px 0 8px;font-size:24px}
+#pattern,#counts {display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+#pattern span,#counts span {border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-variant-numeric:tabular-nums}
+#pattern .hit,#counts .hit {background:var(--green);color:white;font-weight:bold}
+.settings {display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.settings label {display:grid;gap:4px}
+.settings input {accent-color:var(--green)}
+#chance,.formula {font-size:21px;color:var(--green)}
+.mystery-card .card-art {background:#dbd1e4;align-items:center;color:var(--green)}
+.sleeve-art {display:grid;place-items:center;width:45%;aspect-ratio:1;transform:rotate(-9deg);font:italic 82px Georgia;box-shadow:8px 10px 0 #af9ebb}
+@media(max-width:700px){#sleeves {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mystery h1 {font-size:46px}.mystery header {padding-top:28px}.sealed {max-height:108px}.sleeve {padding:8px}}
