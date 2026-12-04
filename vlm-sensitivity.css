@@ -107,19 +107,6 @@
 }
 .vlm-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0; }
 .vlm-metrics dl { margin: 0; }
-.vlm-project-card {
-  display: block;
-  max-width: 620px;
-  margin-top: 24px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  text-decoration: none;
-}
-.vlm-project-card:hover { border-color: var(--green); }
-.vlm-project-card h2 { font-size: clamp(23px, 4vw, 32px); margin-bottom: 8px; }
-.vlm-project-card p { margin: 0; }
 
 @media (max-width: 750px) {
   .receipt-grid { grid-template-columns: minmax(0, 1fr); }

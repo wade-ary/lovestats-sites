@@ -27,7 +27,7 @@
 }
 
 .site-nav > a:not(.brand):hover,
-.site-nav > a[aria-current="page"]:not(.brand) { text-decoration: underline; }
+.site-nav > a[aria-current]:not(.brand) { text-decoration: underline; }
 
 .landing,
 .projects { padding-block: clamp(48px, 10vw, 136px); }
@@ -63,6 +63,21 @@
 
 .landing-actions a:hover { filter: brightness(.92); }
 .projects h1 { margin: 0; }
+
+.project-card {
+  display: block;
+  max-width: 620px;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+}
+.project-card:focus-visible,
+.project-card:hover { border-color: var(--green); }
+.project-card h2 { font-size: clamp(23px, 4vw, 32px); margin-bottom: 8px; }
+.project-card p { margin: 0; }
 
 .gallery .card-copy {
   display: flex;

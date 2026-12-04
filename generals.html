@@ -14,7 +14,7 @@
     <a class="brand" href="./">love<span>stats</span><i aria-hidden="true">✳</i></a>
     <a href="stats.html">Stats</a>
     <a href="causal-inference.html">Causal Inference</a>
-    <a href="projects.html" aria-current="page">My projects</a>
+    <a href="projects.html" aria-current="location">My projects</a>
   </nav>
 </header>
 <main class="replay">
@@ -65,4 +65,6 @@
 <p>Imagine a player can reinforce east or capture west. The same decision gets two different kinds of feedback during training.</p>
 <dl><dt>Behavior cloning · Learn from a human move</dt><dd>If the recorded player moved east, east is the target for that position. Training increases the probability the Transformer assigns to that move. This gives self-play a policy that already knows patterns from human games.</dd>
 <dt>PPO self-play · Learn from what follows</dt><dd>The policy now picks its own move. If it moves west, the rewards that follow and its value estimates help determine whether that choice did better than expected. PPO uses that signal to adjust the move’s probability, clipping the update objective to discourage large jumps.</dd></dl>
-</section></main><script type="module" src="generals/replay.mjs"></script><script type="module" src="generals/players.mjs"></script><script type="module" src="generals/training.mjs"></script></body></html>
+</section></main>
+<footer><a href="projects.html">← My projects</a></footer>
+<script type="module" src="generals/replay.mjs"></script><script type="module" src="generals/players.mjs"></script><script type="module" src="generals/training.mjs"></script></body></html>
