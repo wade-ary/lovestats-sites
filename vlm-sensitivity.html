@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLM sensitivity and INT4 — lovestats</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vlm-sensitivity.css">
+  <script defer src="vlm-sensitivity.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./">love<span>stats</span><i aria-hidden="true">✳</i></a>
+  <a href="projects.html">My projects</a>
+</header>
+<main class="vlm">
+  <header class="vlm-hero">
+    <h1>Which tokens are <em>more sensitive?</em></h1>
+    <p>Follow one receipt through SmolVLM2, then see what happens when some of its weights have only four bits.</p>
+  </header>
+
+  <section class="vlm-section" aria-labelledby="receipt-title">
+    <h2 id="receipt-title">Explore the receipt</h2>
+    <p id="load-status" role="status">Loading the saved receipt measurements…</p>
+    <div id="receipt-experiment" hidden>
+      <div class="vlm-options" id="question-options" role="group" aria-label="Receipt question">
+        <button type="button" data-question="total" aria-pressed="true">What’s the total?</button>
+        <button type="button" data-question="payment" aria-pressed="false">How did they pay?</button>
+      </div>
+      <div class="receipt-grid">
+        <figure class="receipt-view">
+          <div class="receipt-image">
+            <img src="data/vlm/receipt.png" width="384" height="384" alt="Fictional sales receipt with a total of $10.80 and a CASH payment mark.">
+            <svg id="receipt-overlay" viewBox="0 0 384 384" aria-hidden="true"></svg>
+          </div>
+          <figcaption id="receipt-caption" hidden>Image-token sensitivity</figcaption>
+        </figure>
+        <div class="receipt-controls">
+          <div id="guess-panel">
+            <p id="guess-question" class="question-line">What’s the total?</p>
+            <p>For this answer, which tokens will be more sensitive on average?</p>
+            <div class="vlm-options" role="group" aria-label="Guess the more sensitive group">
+              <button type="button" data-guess="image">Image tokens</button>
+              <button type="button" data-guess="question">Question tokens</button>
+            </div>
+          </div>
+          <div id="sensitivity-results" hidden>
+            <p id="guess-result" class="vlm-result" tabindex="-1"></p>
+            <dl class="vlm-facts">
+              <div><dt>Image mean</dt><dd id="image-mean"></dd></div>
+              <div><dt>Question mean</dt><dd id="question-mean"></dd></div>
+              <div><dt>Reference answer used for gradients</dt><dd id="reference-answer"></dd></div>
+              <div><dt>Model’s generated answer</dt><dd id="generated-answer"></dd></div>
+            </dl>
+            <div class="plot-key">
+              <span><i class="image-key"></i>Image tokens</span>
+              <span><i class="question-key"></i>Question tokens</span>
+            </div>
+            <p class="axis-label">Mean absolute answer-loss gradient</p>
+            <div id="layer-chart" class="vlm-chart" role="img" aria-label="Mean gradients by decoder block"></div>
+            <label class="layer-label" for="layer-select">Decoder block (input) <output id="layer-number" for="layer-select"></output></label>
+            <input id="layer-select" type="range" min="1" max="24" value="12">
+            <p id="layer-values" class="layer-values" aria-live="polite"></p>
+            <p class="axis-label" id="token-label">Question-token sensitivity</p>
+            <p id="question-tokens" class="question-line" aria-labelledby="token-label"></p>
+            <div class="scale-key">
+              <span>Shared sensitivity color scale</span>
+              <div id="color-ramp" class="color-ramp"></div>
+              <div class="scale-endpoints"><span>0</span><span id="scale-max"></span></div>
+            </div>
+            <button class="vlm-link" type="button" id="guess-again">Guess again</button>
+          </div>
+        </div>
+      </div>
+      <div id="sensitivity-note" class="vlm-note" hidden>
+        <p>Brighter color means the reference-answer loss is more locally sensitive to changes in that position’s hidden features. In deeper blocks, these features can carry information from elsewhere in the prompt.</p>
+        <p><strong>If quantization introduces small errors, which group’s reconstruction errors would you penalize more?</strong> Modality-Balanced Quantization uses vision and language sensitivities estimated on calibration data to weight layer-output reconstruction errors. <a href="https://arxiv.org/abs/2412.19509">Read the MBQ paper</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vlm-section" aria-labelledby="bits-title">
+    <h2 id="bits-title">Try four bits</h2>
+    <p>Four bits give you 16 stored values. The ticks start 0.10 apart. Which is closest to the weight <strong>0.37</strong>?</p>
+    <div id="tick-options" class="vlm-options tick-options" role="group" aria-label="Pick the closest tick to 0.37"></div>
+    <p id="tick-feedback" class="vlm-result" role="status" hidden></p>
+    <div id="spacing-experiment" class="vlm-panel" hidden>
+      <h3>Change the tick spacing</h3>
+      <p>Bring the ticks closer for finer rounding, or spread them out to fit the outer weights.</p>
+      <label class="slider-label" for="spacing">Tick spacing <output id="spacing-value" for="spacing"></output></label>
+      <input id="spacing" type="range" min="5" max="25" value="10" step="1">
+      <div id="spacing-summary" class="vlm-metrics" aria-live="polite"></div>
+      <div id="spacing-chart" class="vlm-chart" role="img" aria-label="Original and rounded values on a fixed number line"></div>
+      <p class="vlm-caption">○ Original weight · × Stored value · Orange marks weights outside the range</p>
+      <button id="reset-spacing" class="vlm-link" type="button">Reset spacing</button>
+    </div>
+  </section>
+
+  <section class="vlm-section" aria-labelledby="sweep-title">
+    <h2 id="sweep-title">Test it on SmolVLM</h2>
+    <p>Choose one of nine range multipliers for the weights of <code>mlp.down_proj</code> in decoder block 12. A smaller multiplier shrinks the representable range.</p>
+    <p id="sweep-baseline"></p>
+    <div id="sweep-options" class="vlm-options sweep-options" role="group" aria-label="Choose an INT4 range multiplier"></div>
+    <div id="sweep-results" class="vlm-panel" hidden>
+      <p class="vlm-result" id="sweep-selection" aria-live="polite"></p>
+      <dl class="vlm-facts" id="sweep-metrics"></dl>
+      <p id="sweep-conclusion"></p>
+      <p id="sweep-context" class="vlm-caption"></p>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to explore the saved measurements.</noscript>
+</main>
+<footer><a href="projects.html">← My projects</a></footer>
+</body>
+</html>

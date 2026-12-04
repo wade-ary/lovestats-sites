@@ -1,0 +1,93 @@
+{
+  "model": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+  "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+  "layer": "decoder block 12, mlp.down_proj",
+  "question": "How did they pay?",
+  "target": " Cash",
+  "baseline_probability": 0.18504326045513153,
+  "image_sensitivity": 0.0001620178227312863,
+  "question_sensitivity": 0.001171185984276235,
+  "results": [
+    {
+      "multiplier": 0.4,
+      "image_error": 0.12120518833398819,
+      "question_error": 0.12551984190940857,
+      "plain": 0.12145604028604752,
+      "weighted": 0.12253643927803762,
+      "cash_probability": 0.16862976551055908,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.45,
+      "image_error": 0.10277143120765686,
+      "question_error": 0.10605379194021225,
+      "plain": 0.10296226613396822,
+      "weighted": 0.10378417666857127,
+      "cash_probability": 0.16924242675304413,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.5,
+      "image_error": 0.09148067981004715,
+      "question_error": 0.09303279966115952,
+      "plain": 0.0915709193362746,
+      "weighted": 0.09195957364959946,
+      "cash_probability": 0.1742192655801773,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.55,
+      "image_error": 0.08541859686374664,
+      "question_error": 0.0882953330874443,
+      "plain": 0.08558584896977557,
+      "weighted": 0.08630619021200417,
+      "cash_probability": 0.17477892339229584,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.6,
+      "image_error": 0.08279500156641006,
+      "question_error": 0.0873497724533081,
+      "plain": 0.08305981382727623,
+      "weighted": 0.0842003387359234,
+      "cash_probability": 0.18168209493160248,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.65,
+      "image_error": 0.08539751172065735,
+      "question_error": 0.09018200635910034,
+      "plain": 0.08567568001359008,
+      "weighted": 0.08687372826803244,
+      "cash_probability": 0.18595269322395325,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.7,
+      "image_error": 0.08860361576080322,
+      "question_error": 0.09189748764038086,
+      "plain": 0.08879511993984844,
+      "weighted": 0.0896199128916426,
+      "cash_probability": 0.16900013387203217,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 0.85,
+      "image_error": 0.10408953577280045,
+      "question_error": 0.11023972183465958,
+      "plain": 0.10444710472988528,
+      "weighted": 0.10598712519865183,
+      "cash_probability": 0.20657160878181458,
+      "top_token": " Cash"
+    },
+    {
+      "multiplier": 1.0,
+      "image_error": 0.12090997397899628,
+      "question_error": 0.1260259449481964,
+      "plain": 0.12120741415162418,
+      "weighted": 0.12248846482731741,
+      "cash_probability": 0.19804851710796356,
+      "top_token": " Cash"
+    }
+  ]
+}
