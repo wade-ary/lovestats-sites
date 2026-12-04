@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generals arena — lovestats</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="generals/arena.css">
+</head>
+<body>
+<header class="home-masthead">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="./">love<span>stats</span><i aria-hidden="true">✳</i></a>
+    <a href="stats.html">Stats</a>
+    <a href="causal-inference.html">Causal Inference</a>
+    <a href="projects.html" aria-current="page">My projects</a>
+  </nav>
+</header>
+<main class="replay">
+<h1>Generals arena</h1>
+<p>Capture the enemy general ♛ to win. Each number shows how many troops occupy that tile.</p>
+<form id="setup">
+<label>First agent <select id="first"></select></label>
+<label>Opponent <select id="second"></select></label>
+<label>Games <select id="count"><option>1</option><option>100</option></select></label>
+<button id="run">New game</button></form>
+<p id="summary" role="status"></p>
+<section class="panel">
+<label>Perspective <select id="player"><option value="both">Both agents</option><option value="1">General Hunter</option><option value="0">Land Grabber</option></select></label>
+
+<label>Scrub to turn <input id="scrub" type="range" min="1" max="1" value="1"></label>
+<label>Playback speed <select id="speed"><option value="1">1×</option><option value="4">4×</option></select></label><div class="buttons"><button id="play" disabled>Play</button><button id="end" disabled>Final board</button></div>
+</section><section class="match-board"><h2 id="turn">Loading match…</h2><strong id="result"></strong><div class="board" id="board" role="img"></div>
+<p id="reason-0"></p><p id="reason-1"></p></section><p class="key">♛ General · ▣ City · ▲ Mountain · ? Hidden structure · Arrow marks the source · Gold outline marks the destination</p>
+<section class="standings" aria-labelledby="elo-title">
+<h2 id="elo-title">Elo leaderboard</h2>
+<p>Each agent starts at 1500. New games and series count toward your ratings. The opening demo is unrated.</p>
+<table><thead><tr><th>Agent</th><th>Elo</th><th>Last run ±</th><th>Games</th></tr></thead><tbody id="ratings"></tbody></table>
+<p id="example"></p>
+<details><summary>How does Elo work?</summary><p>Equal ratings predict a score of 0.50 each. A 200-point lead raises the favorite’s expected score to about 0.76. A win scores 1, a draw 0.5, and a loss 0.</p>
+<p>Expected score = 1 ÷ (1 + 10<sup>(opponent rating − own rating) / 400</sup>). Multiply the difference between actual and expected score by 24 to find the rating change. The opponent receives the opposite change. Each game in a series uses the updated ratings.</p></details>
+<button id="reset">Reset ratings</button><small id="storage-status"></small></section>
+<section class="standings" aria-labelledby="players-title">
+<h2 id="players-title">Know the players</h2>
+<p>Your general can take empty land to the west or reinforce a friendly tile to the east. Enemy land is visible just beyond it. What will the agent do?</p>
+<div class="practice-controls"><label>Agent <select id="practice-agent"><option value="landGrabber">Land Grabber</option><option value="generalHunter">General Hunter</option><option value="randomWalker">Random Walker</option></select></label>
+<label id="hunter-variation" hidden><input type="checkbox" id="practice-army"> What if the general had 7 troops?</label></div>
+<p id="practice-rule"></p>
+<div id="practice-board" role="img" aria-label="The general faces mountains north and south, empty land west and one friendly troop east, followed by two enemy troops."></div>
+<p class="key">Purple is yours. Green is enemy land. Dark tiles are hidden.</p>
+<p>Predict the next move</p><div class="practice-controls" id="guesses"><button value="west">← West</button><button value="east">East →</button><button value="wait">Wait</button></div>
+<p id="practice-answer" aria-live="polite"></p><button id="draw-again" hidden>Draw again</button>
+</section><section class="standings training" aria-labelledby="training-title">
+<h2 id="training-title">How I trained the agents</h2>
+<p>The three arena opponents follow hand-written rules. For the learned policy, I needed a way to generate experience, feed examples to the GPU, and teach the agent which moves to try.</p>
+<h3>How do you advance many games at once?</h3>
+<p>Each board has its own armies and moves, but all boards obey the same turn rules. I wrote the turn calculation once. JAX’s <code>vmap</code> applies it across a batch of boards, and <code>jit</code> compiles the rollout so the GPU can reuse it across training batches.</p>
+<div id="training-boards"></div><button id="advance-batch">Advance each game one turn</button>
+<p class="key">During training, I ran 2,048 games at a time on the GPU. These three boards show what one batched step looks like. Each active game advances one turn.</p>
+<h3>What happens while the GPU trains?</h3>
+<p>Human replay data was split into shards. Within a shard, each minibatch had to be assembled in CPU memory and transferred to the GPU. Double buffering lets the loader stage the next batch while training uses the current one. Once both are ready, the buffers swap roles.</p>
+<div class="buffers" aria-live="polite"><p><strong>Buffer A</strong><br><span id="buffer-a">Train on batch 1</span></p><p><strong>Buffer B</strong><br><span id="buffer-b">Stage batch 2</span></p></div><button id="swap-buffer">Advance one batch</button>
+<h3>Where does a move’s training signal come from?</h3>
+<p>Imagine a player can reinforce east or capture west. The same decision gets two different kinds of feedback during training.</p>
+<dl><dt>Behavior cloning · Learn from a human move</dt><dd>If the recorded player moved east, east is the target for that position. Training increases the probability the Transformer assigns to that move. This gives self-play a policy that already knows patterns from human games.</dd>
+<dt>PPO self-play · Learn from what follows</dt><dd>The policy now picks its own move. If it moves west, the rewards that follow and its value estimates help determine whether that choice did better than expected. PPO uses that signal to adjust the move’s probability, clipping the update objective to discourage large jumps.</dd></dl>
+</section></main><script type="module" src="generals/replay.mjs"></script><script type="module" src="generals/players.mjs"></script><script type="module" src="generals/training.mjs"></script></body></html>
