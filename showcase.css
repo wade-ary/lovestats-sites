@@ -1,0 +1,46 @@
+.showcase { margin: clamp(28px,5vw,72px) auto 0; }
+.feature { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:clamp(24px,5vw,72px); }
+.feature[hidden], .feature-controls[hidden] { display:none; }
+.feature-copy small { color:var(--green); font-weight:700; }
+.feature-copy h2 { font-size:clamp(36px,4.5vw,66px); margin:16px 0; max-width:16ch; }
+.feature-copy p { max-width:39ch; }
+.feature-link { display:inline-block; background:var(--green); color:white; border-radius:6px; padding:10px 18px; text-decoration:none; }
+.scene { display:grid; place-items:center; overflow:hidden; border-radius:16px; text-decoration:none; height:clamp(250px,32vw,410px); isolation:isolate; }
+.scene-art { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; gap:3%; animation:arrive .55s ease-out; }
+@keyframes arrive { from { opacity:.25; transform:translateX(16px); } }
+.scene-airbnb { background:linear-gradient(145deg,#e7b797,#f6ddd0 58%,#ae704f); }
+.price,.rating { padding:6% 4%; background:#fffaf0; box-shadow:0 12px 20px #41271726; border-radius:8px; transform:rotate(-5deg); }
+.price + .price,.rating + .rating { transform:translateY(20%) rotate(5deg); }
+.price strong,.rating strong { display:block; font:italic clamp(22px,3vw,44px) Georgia,serif; }
+.price s { display:block; font:16px sans-serif; opacity:.65; }
+.price:first-child { animation:price-shift 4s ease-in-out infinite alternate; }
+@keyframes price-shift { to { transform:translateY(-8px) rotate(-2deg); } }
+.scene-bubble { background:linear-gradient(135deg,#193f32,#52866b); }
+.rating strong { color:#795212; font-size:clamp(18px,2.7vw,36px); }
+.scene-how-likely { background:linear-gradient(140deg,#e3d5fa,#9d79ba); }
+.crate { position:relative; width:68%; height:62%; }
+.crate i { position:absolute; background:repeating-radial-gradient(circle at 50% 40%,#eabfb2 0 7%,#222 8% 10%,#393435 11% 12%); border:5px solid #fff3de; width:47%; height:75%; left:calc(17% + var(--n)*3%); top:15%; transform-origin:bottom; transform:rotate(calc((var(--n) - 4)*7deg)); box-shadow:-2px 2px 6px #483a4970; }
+.crate i:last-child { animation:peek 2s infinite alternate ease-in-out; }
+@keyframes peek { to { translate:0 -12px; } }
+.scene-change { background:#e8eecc; }
+.samples { position:relative; width:82%; height:70%; border-bottom:2px solid var(--green); }
+.samples i { position:absolute; left:var(--x); top:var(--y); background:#29634d; border-radius:50%; width:13px; height:13px; animation:sample 2s ease-in-out infinite alternate; }
+.samples i:nth-child(even) { background:#9c5285; margin-left:5%; }
+@keyframes sample { to { transform:translateX(var(--shift)); } }
+.scene-generals { background:#243632; }
+.mini-board { display:grid; grid-template-columns:repeat(7,1fr); width:min(62%,245px); aspect-ratio:1; gap:2px; transform:rotate(-5deg); }
+.mini-board i { background:#70847a; color:white; text-align:center; font-style:normal; }
+.mini-board .red { background:#bc5451; }.mini-board .blue { background:#515ead; }
+.mini-board i:nth-child(25) { animation:advance 3s infinite alternate; }
+@keyframes advance { to { background:#bc5451; } }
+.scene-vlm-sensitivity { background:linear-gradient(125deg,#b4c7dc,#e0eafb); }
+.receipt { position:relative; height:72%; transform:rotate(-7deg); box-shadow:0 8px 20px #35465530; }
+.receipt img { display:block; height:100%; }
+.receipt i { position:absolute; inset:65% 12% 12% 48%; background:radial-gradient(ellipse,#f8873199,transparent 72%); animation:peek 3s infinite alternate; }
+.question { position:absolute; bottom:14%; right:7%; background:#fff; padding:8px 15px; border-radius:15px; }
+.feature-controls { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:12px; font-variant-numeric:tabular-nums; }
+.feature-controls button { background:transparent; color:var(--green); border:1px solid var(--line); min-width:44px; min-height:44px; border-radius:24px; }
+#rotation { min-width:68px; }
+.showcase[data-paused] .scene-art * { animation-play-state:paused; }
+@media(max-width:680px){ .feature {grid-template-columns:1fr;gap:18px;} .scene{height:220px;} .feature-copy h2{max-width:21ch;} }
+@media(prefers-reduced-motion:reduce){ .showcase * {animation:none!important;} }
