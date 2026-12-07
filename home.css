@@ -32,36 +32,50 @@
 .landing,
 .projects { padding-block: clamp(48px, 10vw, 136px); }
 
-.landing-intro {
-  max-width: 20ch;
-  margin-bottom: 20px;
+.landing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.landing { padding-block: clamp(32px, 5vw, 70px); }
+.landing section { border-top: 2px solid var(--green); }
+.landing h2 { margin: 20px 0 24px; font-size: clamp(32px, 4vw, 54px); }
+.landing h3 { margin: 28px 0 8px; font-size: 22px; }
+.landing p { margin: 0; padding: 12px 0; max-width: 46ch; }
+.landing p a {
+  display: block;
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.landing section:first-child p {
+  max-width: none;
+  margin-bottom: 12px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+.landing section:first-child p a { margin-bottom: 4px; font-size: 20px; }
+.landing p a:hover { text-decoration-color: var(--green); }
+.browse-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--acid);
   color: var(--ink);
-  font: 500 clamp(36px, 5.6vw, 76px)/1.08 'Space Grotesk', sans-serif;
-  letter-spacing: -.045em;
-}
-
-.landing-note {
-  max-width: 55ch;
-  margin-bottom: 28px;
-}
-
-.landing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.landing-actions a {
-  padding: 12px 18px;
-  border: 1px solid var(--green);
-  border-radius: 5px;
-  background: var(--green);
-  color: var(--paper);
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
+.browse-more:hover { text-decoration: underline; }
 
-.landing-actions a:hover { filter: brightness(.92); }
 .projects h1 { margin: 0; }
 
 .project-card {
