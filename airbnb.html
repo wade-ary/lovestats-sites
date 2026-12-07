@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the guest leave Airbnb or book next door? — lovestats</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="airbnb.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="home-masthead">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="./">love<span>stats</span><i aria-hidden="true">✳</i></a>
+    <a href="projects.html">My projects</a>
+    <a href="experiments.html" aria-current="location">Experiments</a>
+  </nav>
+</header>
+<main class="booking">
+  <a href="causal-inference.html">← Causal Inference</a>
+  <h1>Did the guest leave Airbnb <em>or book next door?</em></h1>
+  <p>Imagine one night in Boston. At $100 each, you’d pick apartment A. Now A costs $120. Where would you book?</p>
+  <div class="choices" aria-label="Choose your stay" role="group">
+    <button data-choice="A" aria-pressed="false">Book A <strong>$120</strong></button>
+    <button data-choice="B" aria-pressed="false">Book B <strong>$100</strong></button>
+    <button data-choice="Leave" aria-pressed="false">Leave Airbnb</button>
+  </div>
+  <div aria-live="polite"><p id="outcome"></p></div>
+  <section id="followup" hidden>
+    <h2>What if both apartments cost $120?</h2>
+    <p>Would you still book? Think about what happens to the guest who switched for the cheaper price.</p>
+    <button id="reveal" aria-expanded="false" aria-controls="study">See what Airbnb found</button>
+    <div id="study" hidden>
+      <h2>How many bookings did Airbnb lose?</h2>
+      <p>Researchers tested a fee increase in two ways. Here are their estimated losses per 1,000 listings over the experiment.</p>
+      <dl><dt>Individual listings randomized</dt><dd>345 fewer bookings</dd><dt>Similar listings randomized together</dt><dd>277 fewer bookings</dd></dl>
+      <p>When guests switch to a cheaper control listing, the treated listing loses a booking and the control gains one. This violates the <strong>no-interference assumption</strong> in SUTVA (Stable Unit Treatment Value Assumption). One listing’s treatment can change another listing’s bookings.</p>
+      <p>Grouping competitors reduced the estimated loss by 68 bookings per 1,000, about 20% of the original estimate. Guests could still switch across groups, so the full-rollout effect remains uncertain.</p>
+      <a href="https://doi.org/10.1287/mnsc.2020.01157">Read the Airbnb study · Holtz et al., Tables 2–3</a>
+    </div>
+    <p><button id="reset">Start over</button></p>
+  </section>
+</main>
+<script src="airbnb.js"></script>
+</body>
+</html>

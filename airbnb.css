@@ -1,0 +1,11 @@
+.booking { max-width: 850px; padding: 48px clamp(20px, 5vw, 60px) 80px; }
+.booking h1 { margin-top: 30px; font-size: clamp(44px, 7vw, 76px); }
+.booking p { max-width: 65ch; font-size: 1.1rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 12px; }
+.booking button { padding: 12px 18px; color: var(--green); background: var(--paper); border: 1px solid var(--green); border-radius: 8px; }
+.choices strong { display: block; font: italic 2rem Georgia, serif; }
+.booking button[aria-pressed="true"], .booking button:hover { background: var(--green); color: white; }
+.booking #outcome:not(:empty), .booking dl { padding: 20px; background: #e9efe6; margin: 24px 0; }
+.booking section, .booking #study { margin-top: 32px; }
+.booking dd { font-weight: bold; margin: 0 0 12px; }
+.booking #reset { margin-top: 20px; }
