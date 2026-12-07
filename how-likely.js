@@ -111,11 +111,11 @@ function update() {
   const nextRate = rate !== crate.rate ? ' · Next crate: ' + rate + '% per sleeve' : '';
   const haul = gems + (gems === 1 ? ' gem' : ' gems') + ' in ' + opened.length + ' of 10 sleeves opened';
   $('haul').textContent = haul + ' · Current crate: ' + crate.rate + '% per sleeve' + nextRate;
-  $('lesson').hidden = $('deal').hidden = !unlocked;
+  $('rate-label').textContent = rate + '%';
+  $('lesson').hidden = !unlocked;
   if (!unlocked) return;
   const p = rate / 100;
   const exact = exactTable(p);
-  $('rate-label').textContent = rate + '%';
   $('complement').textContent = 'The only complete miss is ten broken records. At ' + rate +
     '% per sleeve, the chance of at least one gem in a fresh crate is 1 − ' +
     (1-p).toFixed(2) + '¹⁰ = ' + pct(1-exact[0]) + ' (rounded).';

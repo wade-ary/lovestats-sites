@@ -3,7 +3,7 @@
 <header class="nav"><a class="brand" href="./index.html">love<span>stats</span><i aria-hidden="true">✳</i></a><a href="stats.html">Stats experiments</a></header>
 <main class="mystery">
 <header><div class="eyebrow">HOW LIKELY?</div><h1>Ten mystery sleeves.<br><em>Can you find a gem?</em></h1><p>Open each sleeve to see what’s inside. Every gem is a song you can play.</p></header>
-<section aria-label="Your crate"><div id="sleeves"></div><p id="haul" role="status"></p><button id="deal" hidden>Deal new crate</button></section>
+<section aria-label="Your crate"><div id="sleeves"></div><p id="haul" role="status"></p><div class="settings"><label>Gem chance per sleeve in the next crate <output id="rate-label" for="rate">5%</output><input id="rate" type="range" min="0" max="100" value="5"></label><button id="deal">Deal new crate</button></div><p>If you’re not finding gems, try raising the chance before your next deal.</p></section>
 <section id="collection" hidden><h2>Your finds</h2><div id="finds"></div><div id="player"></div></section>
 <section id="lesson" hidden><h2>What’s the chance you find at least one gem?</h2><p id="complement"></p>
 <details><summary>Dive deeper</summary>
@@ -11,7 +11,7 @@
 <p>At a per-sleeve gem rate of <i>p</i>, that arrangement has chance <b>p²(1−p)⁸</b>. Any two sleeves could hold the gems. There are 10 × 9 ÷ 2 = 45 pairs.</p><p id="example"></p>
 <p>For exactly <i>k</i> gems, choose their positions, then multiply by the chance of that pattern:</p><p class="formula">P(X = k) = C(10, k) p<sup>k</sup>(1−p)<sup>10−k</sup></p>
 <h3>Which counts qualify?</h3><p>Once you know the chance of each exact count, add the counts that answer your question.</p>
-<div class="settings"><label>Question <select id="mode"><option>Exactly</option><option>At most</option><option>At least</option></select></label><label>Target gems <select id="target"></select></label><label>Gem rate per sleeve <output id="rate-label" for="rate">5%</output><input id="rate" type="range" min="0" max="100" value="5"></label></div>
+<div class="settings"><label>Question <select id="mode"><option>Exactly</option><option>At most</option><option>At least</option></select></label><label>Target gems <select id="target"></select></label></div>
 <div id="counts" aria-label="Possible gem counts"></div><p id="chance" role="status"></p><p id="comparison"></p><button id="redeal">Deal new crate</button></details></section>
 <noscript>Enable JavaScript to open the sleeves.</noscript></main><footer><a class="brand" href="./index.html">love<span>stats</span><i aria-hidden="true">✳</i></a></footer>
 <script id="catalog" type="application/json">{
