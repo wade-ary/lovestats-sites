@@ -40,7 +40,10 @@
 .question { position:absolute; bottom:14%; right:7%; background:#fff; padding:8px 15px; border-radius:15px; }
 .feature-controls { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:12px; font-variant-numeric:tabular-nums; }
 .feature-controls button { background:transparent; color:var(--green); border:1px solid var(--line); min-width:44px; min-height:44px; border-radius:24px; }
-#rotation { min-width:68px; }
-.showcase[data-paused] .scene-art * { animation-play-state:paused; }
 @media(max-width:680px){ .feature {grid-template-columns:1fr;gap:18px;} .scene{height:220px;} .feature-copy h2{max-width:21ch;} }
 @media(prefers-reduced-motion:reduce){ .showcase * {animation:none!important;} }
+
+.hook-choices {display:flex;gap:8px;flex-wrap:wrap}
+.scene-ticket {background:#ead4b0}
+.offer-ticket {padding:22px 38px;border:2px dashed #966923;background:#fff7df;color:#523d1d;transform:rotate(-6deg);text-align:center}
+.offer-ticket strong {display:block;font:italic clamp(44px,7vw,80px) Georgia,serif}

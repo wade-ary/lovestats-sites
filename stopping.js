@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);let d,buyer,offer,sold,busy=false,seen=[],s
 const money=x=>'$'+x.toFixed(2),fmt=x=>x.toFixed(1);
 // Rejection sampling avoids modulo bias; every integer in the exported range is equally likely.
 function draw(){const n=d.offer_max-d.offer_min+1,limit=Math.floor(2**32/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a);}while(a[0]>=limit);return d.offer_min+a[0]%n;}
-function game(){ $('#buyer-label').textContent=`Buyer ${buyer} of ${d.default_buyers}`;$('#offer').textContent='$'+offer;$('#sale').textContent=sold?`Sold for $${offer}.${buyer===d.default_buyers?' The final buyer buys automatically.':''}`:'';$('#take').hidden=$('#pass').hidden=sold;$('#take').disabled=$('#pass').disabled=busy;$('#replay').hidden=!sold;$('#open-walk').hidden=!sold;$('#seen').textContent=seen.length?'Passed: '+seen.map((v,i)=>`buyer ${i+1} · $${v}`).join(' / '):'';}
+function game(){ $('#buyer-label').textContent=`Buyer ${buyer} of ${d.default_buyers}`;$('#offer').textContent='$'+offer;$('#sale').textContent=sold?`Sold for $${offer}.${buyer===d.default_buyers?' The final buyer buys automatically.':''}`:'';$('#take').hidden=$('#pass').hidden=sold;$('#take').disabled=$('#pass').disabled=busy;$('#replay').hidden=!sold;$('#open-walk').hidden=!sold;$('#seen').textContent=seen.length?'Passed: '+seen.map((v,i)=>`buyer ${buyer-seen.length+i} · $${v}`).join(' / '):'';}
 function replay(){buyer=1;offer=draw();sold=false;seen=[];busy=false;$('#walk').hidden=$('#human').hidden=true;game();$('#take').focus({preventScroll:true});}
 function act(take){if(sold||busy)return;busy=true;if(take)sold=true;else{seen.push(offer);buyer++;offer=draw();sold=buyer===d.default_buyers;}game();setTimeout(()=>{busy=false;game();if(document.activeElement===document.body||document.activeElement.id==='take'||document.activeElement.id==='pass')$(sold?'#replay':'#pass').focus({preventScroll:true});},250);}
 $('#take').onclick=()=>act(true);$('#pass').onclick=()=>act(false);$('#replay').onclick=replay;
@@ -28,4 +28,17 @@ function human(){const groups=d.human_thresholds,min=Math.floor((d.final_buyer_m
  $('#human-table').innerHTML=groups.map(g=>`<tr><th scope="row">${g.starting_buyers}</th><td>${g.participants}</td><td>${g.mean_cutoff.toFixed(2)}</td></tr>`).join('');$('#human-reading').textContent=`The ${d.reveal_offer}-point offer is above the ${groups[0].starting_buyers}-offer group’s estimated cutoff (${fmt(groups[0].mean_cutoff)}), but below the ${groups[1].starting_buyers}- and ${groups[2].starting_buyers}-offer groups’ cutoffs (${fmt(groups[1].mean_cutoff)} and ${fmt(groups[2].mean_cutoff)}).`;
  $('#figure-source').href=d.figure;$('#paper-source').href=d.paper;
 }
-try{const r=await fetch('data/optimal-stopping/optimal-stopping.json');if(!r.ok)throw Error('Data unavailable');d=await r.json();if(d.schema_version!==1||d.worked_example.length!==d.default_buyers)throw Error('Invalid data');$('#rules').textContent=`Sell your ticket. Offers are $${d.offer_min}–$${d.offer_max}, equally likely and independent; passing is final. Aim to earn the most money on average.`;human();buyer=1;offer=draw();sold=false;game();}catch(e){$('#load-error').hidden=false;console.error(e);}
+try{const r=await fetch('data/optimal-stopping/optimal-stopping.json');if(!r.ok)throw Error('Data unavailable');d=await r.json();if(d.schema_version!==1||d.worked_example.length!==d.default_buyers)throw Error('Invalid data');$('#rules').textContent=`Sell your ticket. Offers are $${d.offer_min}–$${d.offer_max}, equally likely and independent; passing is final. Aim to earn the most money on average.`;human();
+  const choice = new URLSearchParams(location.search).get('choice');
+  if (choice === 'take' || choice === 'wait') {
+    buyer = d.default_buyers - 1;
+    offer = 90;
+    sold = false;
+    act(choice === 'take');
+  } else {
+    buyer = 1;
+    offer = draw();
+    sold = false;
+    game();
+  }
+}catch(e){$('#load-error').hidden=false;console.error(e);}

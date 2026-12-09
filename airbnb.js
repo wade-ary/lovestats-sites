@@ -32,3 +32,8 @@ document.querySelector('#reset').addEventListener('click', () => {
   selectChoice(null);
   choices[0].focus();
 });
+
+const incomingChoice = new URLSearchParams(location.search).get('choice');
+for (const option of document.querySelectorAll('[data-choice]')) {
+  if (option.dataset.choice === incomingChoice) option.click();
+}
