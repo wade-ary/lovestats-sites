@@ -7,8 +7,8 @@
   <title>lovestats</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css?v=21d73af">
-  <link rel="stylesheet" href="showcase.css">
-  <script defer src="showcase.js"></script>
+  <link rel="stylesheet" href="showcase.css?v=hook-controls-2">
+  <script defer src="showcase.js?v=hook-controls-2"></script>
 </head>
 <body>
 <header class="home-masthead">
@@ -20,6 +20,11 @@
 </header>
 <main>
 <section class="showcase" aria-label="Featured experiences" aria-roledescription="carousel">
+  <div class="feature-controls" hidden>
+    <button id="previous" aria-label="Previous experience">←</button>
+    <span id="position">1 / 4</span>
+    <button id="next" aria-label="Next experience">→</button>
+  </div>
   <article class="feature">
     <div class="feature-copy"><h2>Which takes fewer flips?</h2><p>Flip a fair coin until your pair appears. Which pair arrives sooner on average?</p><div class="hook-choices"><a class="feature-link" href="coins.html?choice=HH">Two heads</a><a class="feature-link" href="coins.html?choice=HT">Heads then tails</a><a class="feature-link" href="coins.html?choice=Same">Same wait</a></div></div>
     <div class="scene scene-coins" aria-hidden="true"><div class="scene-art" aria-hidden="true"><div class="coin-patterns"><span>H</span><span>H</span><span>H</span><span>T</span></div></div></div>
@@ -36,11 +41,7 @@
     <div class="feature-copy"><h2>Your stay just got more expensive.</h2><p>Your $100 apartment now costs $120. The one next door still costs $100. What do you do?</p><div class="hook-choices"><a class="feature-link" href="airbnb.html?choice=A">Book it anyway</a><a class="feature-link" href="airbnb.html?choice=B">Book next door</a><a class="feature-link" href="airbnb.html?choice=Leave">Leave Airbnb</a></div></div>
     <div class="scene scene-airbnb" aria-hidden="true"><div class="scene-art" aria-hidden="true"><div class="price"><small>Apartment A</small><strong><s>$100</s> $120</strong></div><div class="price"><small>Apartment B</small><strong>$100</strong></div></div></div>
   </article>
-  <div class="feature-controls" hidden>
-    <button id="previous" aria-label="Previous experience">←</button>
-    <span id="position">1 / 4</span>
-    <button id="next" aria-label="Next experience">→</button>
-  </div>
+
 </section>
 <div class="landing">
   <section>

@@ -38,12 +38,13 @@
 .receipt img { display:block; height:100%; }
 .receipt i { position:absolute; inset:65% 12% 12% 48%; background:radial-gradient(ellipse,#f8873199,transparent 72%); animation:peek 3s infinite alternate; }
 .question { position:absolute; bottom:14%; right:7%; background:#fff; padding:8px 15px; border-radius:15px; }
-.feature-controls { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:12px; font-variant-numeric:tabular-nums; }
-.feature-controls button { background:transparent; color:var(--green); border:1px solid var(--line); min-width:44px; min-height:44px; border-radius:24px; }
+.feature-controls { display:flex; gap:8px; align-items:center; justify-content:flex-start; margin-bottom:16px; font-variant-numeric:tabular-nums; }
+.feature-controls button { background:white; color:var(--green); border:1px solid var(--green); font-size:22px; cursor:pointer; min-width:44px; min-height:44px; border-radius:24px; }
 @media(max-width:680px){ .feature {grid-template-columns:1fr;gap:18px;} .scene{height:220px;} .feature-copy h2{max-width:21ch;} }
 @media(prefers-reduced-motion:reduce){ .showcase * {animation:none!important;} }
 
-.hook-choices {display:flex;gap:8px;flex-wrap:wrap}
+.hook-choices {display:flex;gap:14px 18px;flex-wrap:wrap;margin-top:20px}
+.hook-choices .feature-link {min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
 .scene-ticket {background:#ead4b0}
 .offer-ticket {padding:22px 38px;border:2px dashed #966923;background:#fff7df;color:#523d1d;transform:rotate(-6deg);text-align:center}
 .offer-ticket strong {display:block;font:italic clamp(44px,7vw,80px) Georgia,serif}
