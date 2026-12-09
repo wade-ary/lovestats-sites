@@ -30,3 +30,11 @@
 .practice-controls select {font:inherit;padding:5px}
 
 .training h3{margin:2rem 0 .6rem}.training dl{max-width:75ch}.training dt{font-weight:700}.training dd{margin:.3rem 0 1.2rem}.buffers,#training-boards{display:flex;gap:12px;flex-wrap:wrap}.buffers p{background:#eaf0e6;padding:10px 16px}.training figure{margin:0;flex:0 1 120px}.training canvas{width:100%;display:block;image-rendering:pixelated}.training figcaption{font-size:13px;margin:4px 0 12px}
+
+#practice-agent {display:flex; flex-wrap:wrap; gap:8px; padding:12px 0; border:0}
+#practice-agent label {padding:12px; border:1px solid var(--line); border-radius:8px; cursor:pointer}
+#practice-agent label:has(:checked) {background:#e8efdf; border-color:var(--green)}
+#practice-agent small {display:block; margin-top:4px}
+#training-boards {display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; margin:16px 0; max-width:900px}
+#training-boards figcaption {font-size:11px; line-height:1.3}
+@media(max-width:650px){#training-boards{grid-template-columns:repeat(4,minmax(0,1fr))}}

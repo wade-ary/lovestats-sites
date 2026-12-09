@@ -44,8 +44,11 @@
 <section class="standings" aria-labelledby="players-title">
 <h2 id="players-title">Know the players</h2>
 <p>Your general can take empty land to the west or reinforce a friendly tile to the east. Enemy land is visible just beyond it. What will the agent do?</p>
-<div class="practice-controls"><label>Agent <select id="practice-agent"><option value="landGrabber">Land Grabber</option><option value="generalHunter">General Hunter</option><option value="randomWalker">Random Walker</option></select></label>
-<label id="hunter-variation" hidden><input type="checkbox" id="practice-army"> What if the general had 7 troops?</label></div>
+<fieldset id="practice-agent"><legend>Whose move will you predict?</legend>
+<label><input type="radio" name="practice" value="landGrabber" checked> <strong>Land Grabber</strong><small>Favors territory it can capture.</small></label>
+<label><input type="radio" name="practice" value="generalHunter"> <strong>General Hunter</strong><small>Sends troops toward a target.</small></label>
+<label><input type="radio" name="practice" value="randomWalker"> <strong>Random Walker</strong><small>Samples legal moves.</small></label></fieldset>
+<div class="practice-controls"><label id="hunter-variation" hidden><input type="checkbox" id="practice-army"> What if the general had 7 troops?</label></div>
 <p id="practice-rule"></p>
 <div id="practice-board" role="img" aria-label="The general faces mountains north and south, empty land west and one friendly troop east, followed by two enemy troops."></div>
 <p class="key">Purple is yours. Green is enemy land. Dark tiles are hidden.</p>
@@ -55,9 +58,10 @@
 <h2 id="training-title">How I trained the agents</h2>
 <p>The three arena opponents follow hand-written rules. For the learned policy, I needed a way to generate experience, feed examples to the GPU, and teach the agent which moves to try.</p>
 <h3>How do you advance many games at once?</h3>
-<p>Each board has its own armies and moves, but all boards obey the same turn rules. I wrote the turn calculation once. JAX’s <code>vmap</code> applies it across a batch of boards, and <code>jit</code> compiles the rollout so the GPU can reuse it across training batches.</p>
-<div id="training-boards"></div><button id="advance-batch">Advance each game one turn</button>
-<p class="key">During training, I ran 2,048 games at a time on the GPU. These three boards show what one batched step looks like. Each active game advances one turn.</p>
+<p>Watch 24 games unfold together. Every tick gives each board one turn. When a game finishes, a fresh one takes its place.</p>
+<div class="practice-controls"><button id="batch-play">Pause games</button><button id="advance-batch">Step one turn</button><output id="batch-total" aria-live="off">0 board turns</output></div>
+<div id="training-boards" aria-label="24 live games"></div>
+<p><strong>On the training GPU, one tick advanced 2,048 games.</strong> Ten ticks produced 20,480 board turns. Each game had its own position and moves. JAX’s <code>vmap</code> applied the same rules across the batch, and <code>jit</code> compiled them for reuse.</p>
 <h3>What happens while the GPU trains?</h3>
 <p>Human replay data was split into shards. Within a shard, each minibatch had to be assembled in CPU memory and transferred to the GPU. Double buffering lets the loader stage the next batch while training uses the current one. Once both are ready, the buffers swap roles.</p>
 <div class="buffers" aria-live="polite"><p><strong>Buffer A</strong><br><span id="buffer-a">Train on batch 1</span></p><p><strong>Buffer B</strong><br><span id="buffer-b">Stage batch 2</span></p></div><button id="swap-buffer">Advance one batch</button>

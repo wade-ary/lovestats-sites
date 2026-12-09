@@ -117,3 +117,8 @@
   .tick-options, .sweep-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .vlm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.opening-receipt {position:relative; width:min(100%,384px)}
+.opening-receipt img {display:block; width:100%; height:auto}
+#cash-mark {position:absolute; left:66%; top:81%; width:20%; height:8%; border:3px solid var(--vlm-image); border-radius:6px}
+.vlm summary {cursor:pointer; font-weight:600; padding:12px 0}

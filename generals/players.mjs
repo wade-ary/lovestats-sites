@@ -30,7 +30,7 @@ function resetPosition() {
   grid[10][10] = 2;
   grid[4][5] = grid[6][5] = -2;
   const game = createGame(grid);
-  const hunter = practiceEl('practice-agent').value === 'generalHunter';
+  const hunter = practiceEl('practice-agent').querySelector(':checked').value === 'generalHunter';
   practiceEl('hunter-variation').hidden = !hunter;
   game.armies[origin] = hunter && practiceEl('practice-army').checked ? 7 : 8;
   game.owner[origin + 1] = 0;
@@ -38,13 +38,13 @@ function resetPosition() {
   game.owner[origin + 2] = 1;
   game.armies[origin + 2] = 2;
   position = observe(game,0);
-  practiceEl('practice-rule').textContent = descriptions[practiceEl('practice-agent').value];
+  practiceEl('practice-rule').textContent = descriptions[practiceEl('practice-agent').querySelector(':checked').value];
   practiceEl('practice-answer').textContent = '';
   practiceEl('draw-again').hidden = true;
   showPosition();
 }
 function reveal(guess) {
-  const id = practiceEl('practice-agent').value;
+  const id = practiceEl('practice-agent').querySelector(':checked').value;
   const {action, reason} = policies[id](position, Math.random);
   const actual = action[0] ? 'wait' : action[3] === 2 ? 'west' : 'east';
   showPosition(actual === 'wait' ? origin : origin + (actual === 'west' ? -1 : 1));

@@ -79,3 +79,6 @@
 @media (max-width: 600px) {
   .gallery .experiment-list { padding-block: 30px 40px; }
 }
+
+.receipt-teaser {display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.receipt-teaser span {background:white; color:var(--green); border:1px solid var(--line); border-radius:18px 18px 18px 0; padding:8px 14px}

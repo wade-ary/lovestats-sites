@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VLM sensitivity and INT4 — lovestats</title>
+  <title>Can a smaller AI still read this receipt? — lovestats</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="vlm-sensitivity.css">
@@ -20,12 +20,50 @@
 </header>
 <main class="vlm">
   <header class="vlm-hero">
-    <h1>Which tokens are <em>more sensitive?</em></h1>
-    <p>Follow one receipt through SmolVLM2, then see what happens when some of its weights have only four bits.</p>
+    <h1>Can a smaller AI still <em>read this receipt?</em></h1>
+    <p>You and an AI get the same café receipt. First, read it yourself.</p>
   </header>
 
+  <section class="receipt-grid vlm-section" aria-labelledby="payment-title">
+    <div class="opening-receipt"><img src="data/vlm/receipt.png" width="384" height="384" alt="Juniper Cafe receipt. Total $10.80. Payment CASH."><i id="cash-mark" hidden></i></div>
+    <div><h2 id="payment-title">How did they pay?</h2>
+      <div class="vlm-options" id="payment-options"><button type="button">Cash</button><button type="button">Card</button></div>
+      <p id="payment-feedback" role="status"></p>
+    </div>
+  </section>
+  <section id="rounding" hidden class="vlm-section" aria-labelledby="bits-title">
+    <h2 id="bits-title">Which number would you keep?</h2>
+    <p>An AI stores numbers to do its work. To save space, let’s give it just 16 values to choose from. In this example one number is <strong>0.37</strong>. Which of its two neighbors is closer?</p>
+    <div id="tick-options" class="vlm-options tick-options" role="group" aria-label="Pick the closest tick to 0.37"></div>
+    <p id="tick-feedback" class="vlm-result" role="status" hidden></p>
+    <div id="spacing-experiment" class="vlm-panel" hidden>
+      <h3>Change the tick spacing</h3>
+      <p>Bring the ticks closer for finer rounding, or spread them out to fit the outer weights.</p>
+      <label class="slider-label" for="spacing">Tick spacing <output id="spacing-value" for="spacing"></output></label>
+      <input id="spacing" type="range" min="5" max="25" value="10" step="1">
+      <div id="spacing-summary" class="vlm-metrics" aria-live="polite"></div>
+      <div id="spacing-chart" class="vlm-chart" role="img" aria-label="Original and rounded values on a fixed number line"></div>
+      <p class="vlm-caption">○ Original weight · × Stored value · Orange marks weights outside the range</p>
+      <button id="reset-spacing" class="vlm-link" type="button">Reset spacing</button>
+    </div>
+  </section>
+
+  <section class="vlm-section" id="real-model" hidden aria-labelledby="sweep-title">
+    <h2 id="sweep-title">Can it still say “Cash”?</h2>
+    <p>We rounded the numbers in one part of the AI using 16 values (four bits). Choose a setting. Smaller settings pack those values closer together. Which keeps the chance of “Cash” closest to the original?</p>
+    <p id="sweep-baseline"></p>
+    <div id="sweep-options" class="vlm-options sweep-options" role="group" aria-label="Choose an INT4 range multiplier"></div>
+    <div id="sweep-results" class="vlm-panel" hidden>
+      <p class="vlm-result" id="sweep-selection" aria-live="polite"></p>
+      <dl class="vlm-facts" id="answer-comparison"></dl>
+      <details><summary>See the measurements</summary><dl class="vlm-facts" id="sweep-metrics"></dl><p id="sweep-context" class="vlm-caption"></p></details>
+      <p id="sweep-conclusion"></p>
+    </div>
+  </section>
+  <details class="vlm-section" id="deeper" hidden><summary>Explore why some errors matter more</summary>
   <section class="vlm-section" aria-labelledby="receipt-title">
-    <h2 id="receipt-title">Explore the receipt</h2>
+    <h2 id="receipt-title">Where would a tiny change matter most?</h2>
+    <p>The model represents the receipt as small patches and the question as pieces of words called tokens. Pick a question to explore how sensitive its answer score is to tiny changes inside the model.</p>
     <p id="load-status" role="status">Loading the saved receipt measurements…</p>
     <div id="receipt-experiment" hidden>
       <div class="vlm-options" id="question-options" role="group" aria-label="Receipt question">
@@ -45,8 +83,8 @@
             <p id="guess-question" class="question-line">What’s the total?</p>
             <p>For this answer, which tokens will be more sensitive on average?</p>
             <div class="vlm-options" role="group" aria-label="Guess the more sensitive group">
-              <button type="button" data-guess="image">Image tokens</button>
-              <button type="button" data-guess="question">Question tokens</button>
+              <button type="button" data-guess="image">Receipt patches</button>
+              <button type="button" data-guess="question">Question words</button>
             </div>
           </div>
           <div id="sensitivity-results" hidden>
@@ -84,35 +122,7 @@
     </div>
   </section>
 
-  <section class="vlm-section" aria-labelledby="bits-title">
-    <h2 id="bits-title">Try four bits</h2>
-    <p>Four bits give you 16 stored values. The ticks start 0.10 apart. Which is closest to the weight <strong>0.37</strong>?</p>
-    <div id="tick-options" class="vlm-options tick-options" role="group" aria-label="Pick the closest tick to 0.37"></div>
-    <p id="tick-feedback" class="vlm-result" role="status" hidden></p>
-    <div id="spacing-experiment" class="vlm-panel" hidden>
-      <h3>Change the tick spacing</h3>
-      <p>Bring the ticks closer for finer rounding, or spread them out to fit the outer weights.</p>
-      <label class="slider-label" for="spacing">Tick spacing <output id="spacing-value" for="spacing"></output></label>
-      <input id="spacing" type="range" min="5" max="25" value="10" step="1">
-      <div id="spacing-summary" class="vlm-metrics" aria-live="polite"></div>
-      <div id="spacing-chart" class="vlm-chart" role="img" aria-label="Original and rounded values on a fixed number line"></div>
-      <p class="vlm-caption">○ Original weight · × Stored value · Orange marks weights outside the range</p>
-      <button id="reset-spacing" class="vlm-link" type="button">Reset spacing</button>
-    </div>
-  </section>
-
-  <section class="vlm-section" aria-labelledby="sweep-title">
-    <h2 id="sweep-title">Test it on SmolVLM</h2>
-    <p>Choose one of nine range multipliers for the weights of <code>mlp.down_proj</code> in decoder block 12. A smaller multiplier shrinks the representable range.</p>
-    <p id="sweep-baseline"></p>
-    <div id="sweep-options" class="vlm-options sweep-options" role="group" aria-label="Choose an INT4 range multiplier"></div>
-    <div id="sweep-results" class="vlm-panel" hidden>
-      <p class="vlm-result" id="sweep-selection" aria-live="polite"></p>
-      <dl class="vlm-facts" id="sweep-metrics"></dl>
-      <p id="sweep-conclusion"></p>
-      <p id="sweep-context" class="vlm-caption"></p>
-    </div>
-  </section>
+  </details>
   <noscript>Enable JavaScript to explore the saved measurements.</noscript>
 </main>
 <footer><a href="projects.html">← My projects</a></footer>

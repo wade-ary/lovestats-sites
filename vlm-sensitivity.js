@@ -6,6 +6,17 @@ const raw = value => value.toExponential(3);
 const percent = (value, decimals = 2) => (100 * value).toFixed(decimals) + '%';
 const signed = value => (value < 0 ? '−' : '+') + Math.abs(value).toFixed(2);
 
+const paymentChoices = [...get('payment-options').querySelectorAll('button')];
+for (const choice of paymentChoices) {
+  choice.onclick = () => {
+    setPressed(paymentChoices, choice);
+    get('cash-mark').hidden = false;
+    get('payment-feedback').textContent = (choice.textContent === 'Cash' ? 'Yes. ' : 'Check the payment line. ') +
+      'The receipt says CASH. The AI answered “Cash” too. Can we save space and keep that answer?';
+    get('rounding').hidden = false;
+  };
+}
+
 function svgElement(tag, attributes, content) {
   const node = document.createElementNS(svgNS, tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
@@ -256,7 +267,7 @@ function initializeRounding() {
     }
   }
 
-  const buttons = codes.map(code => {
+  const buttons = [3, 4].map(code => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
@@ -269,6 +280,7 @@ function initializeRounding() {
       feedback.textContent = `${verdict} Stored ${signed(chosen / 100)}. Absolute error ${(Math.abs(target - chosen) / 100).toFixed(2)}.`;
       feedback.hidden = false;
       panel.hidden = false;
+      get('real-model').hidden = false;
       renderSpacing();
     });
     return button;
@@ -291,7 +303,7 @@ function receiveSweep({ results, baseline_probability: baseline }) {
   const baselineLabel = percent(baseline, 1);
   get('sweep-baseline').textContent = `For “How did they pay?”, the original model assigned ${baselineLabel} probability to the next token Cash.`;
   get('sweep-conclusion').textContent =
-    `${range(plain)} minimized ordinary reconstruction error and ${range(weighted)} minimized sensitivity-weighted error. ` +
+    `${range(plain)} kept the internal outputs closest to the originals by ordinary error (sensitivity-weighted best: ${range(weighted)}). ` +
     `${range(closest)} kept the probability of Cash closest to the original ${baselineLabel}, at ${percent(closest.cash_probability)}.`;
   get('sweep-context').textContent = 'Both error measures compare projection outputs with the original. The sensitivity-weighted measure gives more weight to positions where the answer loss was more sensitive.';
 
@@ -303,6 +315,11 @@ function receiveSweep({ results, baseline_probability: baseline }) {
     button.addEventListener('click', () => {
       setPressed(buttons, button);
       get('sweep-selection').textContent = `Range multiplier ${range(row)}`;
+      get('answer-comparison').replaceChildren(...factList([
+        ['Original chance of “Cash”', percent(baseline)],
+        ['After rounding', percent(row.cash_probability)]
+      ]));
+      get('deeper').hidden = false;
       get('sweep-metrics').replaceChildren(...factList([
         ['Ordinary reconstruction error', row.plain.toFixed(5)],
         ['Sensitivity-weighted error', row.weighted.toFixed(5)],
