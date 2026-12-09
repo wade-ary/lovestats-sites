@@ -30,3 +30,10 @@
 .records i:nth-child(2) {--label: #bb9ed5}
 .records i:nth-child(3) {--label: #f0cb96}
 @media(max-width: 700px) {.desk {grid-template-columns: 1fr; gap: 12px}.set {position: static}.dj .intro {padding-top: 30px}.track a {max-width: 72px}.dj h1 {font-size: 48px}}
+
+.track-chip {display:inline-grid; place-items:center; width:1.7em; height:1.7em; border-radius:50%; font-weight:700; color:#243b30}
+.track-0 {background:#c5da95}
+.track-1 {background:#d7c4ea}
+.track-2 {background:#f0cb96}
+.chip-row {margin:4px 0}
+.chip-row + #order-toggle {margin:12px 0}

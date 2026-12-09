@@ -1,34 +1,4 @@
 /* Landing and gallery layouts. */
-.home-masthead {
-  max-width: 1280px;
-  margin: auto;
-  padding: 28px 48px;
-  border-bottom: 1px solid var(--line);
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  column-gap: 28px;
-}
-
-.site-nav h1 { margin: 0; font-size: inherit; }
-.site-nav .brand { display: block; font-size: 34px; }
-.site-nav .brand i { font-size: 36px; }
-
-.site-nav > a:not(.brand) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  text-underline-offset: 5px;
-}
-
-.site-nav > a:not(.brand):hover,
-.site-nav > a[aria-current]:not(.brand) { text-decoration: underline; }
-
 .landing,
 .projects { padding-block: clamp(48px, 10vw, 136px); }
 
@@ -107,11 +77,5 @@
 .gallery .experiment-card + .experiment-card { margin-top: 24px; }
 
 @media (max-width: 600px) {
-  .home-masthead { padding: 20px 22px 10px; }
-  .site-nav { flex-wrap: wrap; column-gap: clamp(12px, 4vw, 24px); }
-  .site-nav h1,
-  .site-nav > .brand { flex-basis: 100%; }
-  .site-nav .brand { font-size: 30px; }
-  .site-nav .brand i { font-size: 32px; }
   .gallery .experiment-list { padding-block: 30px 40px; }
 }

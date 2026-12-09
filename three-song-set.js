@@ -16,6 +16,7 @@ const math = [
 const sets = [[], [], [], []];
 const tried = [false, false, false, false];
 let step = 0;
+let ignoreOrder = false;
 
 function node(tag, text) {
   const item = document.createElement(tag);
@@ -47,6 +48,7 @@ function picker(controls, plays) {
     const row = node('div', '');
     row.className = 'track';
     const pick = button(track.title, () => {
+      ignoreOrder = false;
       const selected = new Set(plays);
       if (picked) selected.delete(id);
       else selected.add(id);
@@ -66,6 +68,40 @@ function picker(controls, plays) {
     row.append(pick, listen);
     controls.append(row);
   }
+}
+
+function showTrio(current, plays) {
+  function chip(id) {
+    const index = plays.indexOf(id);
+    const badge = node('span', 'ABC'[index]);
+    badge.className = 'track-chip track-' + index;
+    badge.title = titles.get(id);
+    return badge;
+  }
+  for (const id of plays) {
+    const label = node('p', '');
+    label.append(chip(id), ' ' + titles.get(id));
+    current.append(label);
+  }
+  if (plays.length !== 3) return;
+  current.append(node('h3', ignoreOrder ? 'One set of three songs' : 'How many ways can you play these songs?'));
+  for (const queue of ignoreOrder ? [plays] : orders(plays)) {
+    const row = node('div', '');
+    row.className = 'chip-row';
+    queue.forEach((id, i) => {
+      if (i) row.append(ignoreOrder ? ' + ' : ' → ');
+      row.append(chip(id));
+    });
+    current.append(row);
+  }
+  const toggle = button(ignoreOrder ? 'Show six play orders' : 'Ignore play order', () => {
+    ignoreOrder = !ignoreOrder;
+    render();
+    el('order-toggle').focus();
+  });
+  toggle.id = 'order-toggle';
+  current.append(toggle);
+  if (ignoreOrder) current.append(node('p', 'Every set appears six times in the 720 play orders. So 720 ÷ 6 = 120 different sets.'));
 }
 
 function queueChoices(controls, plays) {
@@ -137,7 +173,7 @@ function render() {
   if (step === 0) {
     picker(controls, plays);
     current.append(node('strong', plays.length + ' of 3 tracks picked'));
-    for (const id of plays) current.append(node('p', titles.get(id)));
+    showTrio(current, plays);
   } else {
     const queues = orders(plays);
     current.append(node('strong', queues.length + (queues.length === 1 ? ' order' : ' orders') + ' for your picks'));
@@ -159,7 +195,7 @@ function render() {
     }
   }
   const ready = step === 0 ? plays.length === 3 : tried[step];
-  el('library').hidden = !ready;
+  el('library').hidden = !ready || step === 0;
   el('total').textContent = totals[step];
   el('breakdown').textContent = step === 2 ? '120 all-distinct trios, 90 selections with exactly one pair (10 × 9), and 10 triple plays.' : '';
   el('math').textContent = math[step];
@@ -176,6 +212,7 @@ el('next').onclick = () => {
   if (step === 3) {
     step = 0;
     sets[0] = [];
+    ignoreOrder = false;
   } else {
     sets[step + 1] = [...sets[step]];
     step++;

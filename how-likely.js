@@ -20,7 +20,7 @@ function makeCrate(rate) {
 }
 
 let crate = makeCrate(5);
-let unlocked = false;
+
 const finds = [];
 try {
   const saved = JSON.parse(sessionStorage.getItem('love-stats-mystery-finds') || '[]');
@@ -69,7 +69,7 @@ function renderFinds() {
     $('finds').append(card);
   }
 }
-function reveal(index, card) {
+function reveal(index, card, bulk = false) {
   const sleeve = crate.sleeves[index];
   if (sleeve.open) return;
   sleeve.open = true;
@@ -81,14 +81,15 @@ function reveal(index, card) {
     try {sessionStorage.setItem('love-stats-mystery-finds',JSON.stringify(finds));} catch {}
     card.classList.add('gem');
     songCard(track,card);
-    renderFinds();
+    if (!bulk) renderFinds();
   } else {
     card.append(node('p','Broken record'));
   }
   card.tabIndex = -1;
-  card.focus({preventScroll:true});
-  if (crate.sleeves.every(s => s.open)) unlocked = true;
-  update();
+  if (!bulk) {
+    update();
+    (crate.sleeves.every(s => s.open) ? $('result') : card).focus();
+  }
 }
 function layOutSleeves() {
   $('sleeves').replaceChildren();
@@ -108,14 +109,25 @@ function update() {
   const opened = crate.sleeves.filter(s => s.open);
   const gems = opened.filter(s => s.gem).length;
   const rate = Number($('rate').value);
-  const nextRate = rate !== crate.rate ? ' · Next crate: ' + rate + '% per sleeve' : '';
-  const haul = gems + (gems === 1 ? ' gem' : ' gems') + ' in ' + opened.length + ' of 10 sleeves opened';
-  $('haul').textContent = haul + ' · Current crate: ' + crate.rate + '% per sleeve' + nextRate;
+  const complete = opened.length === crate.sleeves.length;
+  const count = gems + (gems === 1 ? ' gem' : ' gems');
+  const haul = count + ' in ' + opened.length + ' of 10 sleeves opened';
+  $('haul').textContent = complete ? '' : haul + ' · ' + crate.rate + '% per sleeve';
+  $('reveal-all').hidden = complete;
+  $('reveal-all').textContent = opened.length ? 'Reveal remaining' : 'Reveal all';
+  $('result').hidden = $('next-crate').hidden = $('lesson').hidden = !complete;
   $('rate-label').textContent = rate + '%';
-  $('lesson').hidden = !unlocked;
-  if (!unlocked) return;
+  if (!complete) return;
+  const observed = exactTable(crate.rate / 100)[gems];
+  const percent = observed > 0 && observed < 0.0005 ? '<0.1%' : (observed * 100).toFixed(1) + '%';
+  $('result-title').textContent = count + (gems === 0 && crate.rate === 5 ? '. About 6 in 10 crates look like yours.' : '.');
+  $('result-odds').textContent = gems === 0
+    ? 'Each sleeve has a ' + (100 - crate.rate) + '% chance of being empty. For all ten to be empty: ' +
+      ((100 - crate.rate) / 100).toFixed(2) + '¹⁰ ≈ ' + percent + '.'
+    : 'At ' + crate.rate + '% per sleeve, exactly ' + count + ' appears in ' + percent + ' of crates.';
   const p = rate / 100;
   const exact = exactTable(p);
+  $('empty-preview').textContent = 'Chance the next crate is empty: ' + pct(exact[0]) + '.';
   $('complement').textContent = 'The only complete miss is ten broken records. At ' + rate +
     '% per sleeve, the chance of at least one gem in a fresh crate is 1 − ' +
     (1-p).toFixed(2) + '¹⁰ = ' + pct(1-exact[0]) + ' (rounded).';
@@ -150,6 +162,12 @@ for (let i = 1; i <= 10; i++) {
   $('pattern').append(chip);
 }
 $('mode').onchange = $('target').onchange = $('rate').oninput = update;
+$('reveal-all').onclick = () => {
+  Array.from($('sleeves').children).forEach((card, index) => reveal(index, card, true));
+  renderFinds();
+  update();
+  $('result').focus();
+};
 $('deal').onclick = $('redeal').onclick = deal;
 layOutSleeves();
 renderFinds();

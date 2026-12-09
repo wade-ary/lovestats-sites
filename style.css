@@ -6,3 +6,42 @@
 .plot-side{min-width:0}.chart .point text{pointer-events:none}
 @media(max-width:600px){.chart .point text{font-size:13px}.plot-heading>span{font-size:11px}.plot-heading label{font-size:12px}.team-row{font-size:14px}.team-row span{white-space:normal;overflow:visible}.team-row b{font-size:12px}.match small{font-size:12px}.detail dd{white-space:nowrap}.detail dl div{gap:8px}.mobile-hint{display:block!important}}
 .mobile-hint{display:none;font-size:13px;color:var(--muted)}
+
+.home-masthead {
+  max-width: 1280px;
+  margin: auto;
+  padding: 28px 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  column-gap: 28px;
+}
+
+.site-nav h1 { margin: 0; font-size: inherit; }
+.site-nav .brand { display: block; font-size: 34px; }
+.site-nav .brand i { font-size: 36px; }
+
+.site-nav > a:not(.brand) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 5px;
+}
+
+.site-nav > a:not(.brand):hover,
+.site-nav > a[aria-current]:not(.brand) { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .home-masthead { padding: 20px 22px 10px; }
+  .site-nav { flex-wrap: wrap; column-gap: clamp(12px, 4vw, 24px); }
+  .site-nav h1,
+  .site-nav > .brand { flex-basis: 100%; }
+  .site-nav .brand { font-size: 30px; }
+  .site-nav .brand i { font-size: 32px; }
+}

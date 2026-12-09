@@ -17,10 +17,10 @@
 @keyframes price-shift { to { transform:translateY(-8px) rotate(-2deg); } }
 .scene-bubble { background:linear-gradient(135deg,#193f32,#52866b); }
 .rating strong { color:#795212; font-size:clamp(18px,2.7vw,36px); }
-.scene-how-likely { background:linear-gradient(140deg,#e3d5fa,#9d79ba); }
-.crate { position:relative; width:68%; height:62%; }
-.crate i { position:absolute; background:repeating-radial-gradient(circle at 50% 40%,#eabfb2 0 7%,#222 8% 10%,#393435 11% 12%); border:5px solid #fff3de; width:47%; height:75%; left:calc(17% + var(--n)*3%); top:15%; transform-origin:bottom; transform:rotate(calc((var(--n) - 4)*7deg)); box-shadow:-2px 2px 6px #483a4970; }
-.crate i:last-child { animation:peek 2s infinite alternate ease-in-out; }
+.scene-coins { background:linear-gradient(140deg,#183d32,#497963); }
+.coin-patterns { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; transform:rotate(-6deg); }
+.coin-patterns span { display:grid; place-items:center; width:clamp(54px,6vw,84px); aspect-ratio:1; border:5px double #966923; border-radius:50%; background:#f1cf82; color:#543b19; font:bold 32px Georgia,serif; box-shadow:0 4px #986e32; }
+.coin-patterns span:last-child { background:#edaf94; }
 @keyframes peek { to { translate:0 -12px; } }
 .scene-change { background:#e8eecc; }
 .samples { position:relative; width:82%; height:70%; border-bottom:2px solid var(--green); }

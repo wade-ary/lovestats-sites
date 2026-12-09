@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How likely? — lovestats</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="how-likely.css"><script defer src="how-likely.js"></script></head><body>
-<header class="nav"><a class="brand" href="./index.html">love<span>stats</span><i aria-hidden="true">✳</i></a><a href="stats.html">Stats experiments</a></header>
+<header class="home-masthead"><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="./index.html">love<span>stats</span><i aria-hidden="true">✳</i></a><a href="stats.html">Stats experiments</a></nav></header>
 <main class="mystery">
-<header><div class="eyebrow">HOW LIKELY?</div><h1>Ten mystery sleeves.<br><em>Can you find a gem?</em></h1><p>Open each sleeve to see what’s inside. Every gem is a song you can play.</p></header>
-<section aria-label="Your crate"><div id="sleeves"></div><p id="haul" role="status"></p><div class="settings"><label>Gem chance per sleeve in the next crate <output id="rate-label" for="rate">5%</output><input id="rate" type="range" min="0" max="100" value="5"></label><button id="deal">Deal new crate</button></div><p>If you’re not finding gems, try raising the chance before your next deal.</p></section>
+<header><div class="eyebrow">HOW LIKELY?</div><h1>Ten mystery sleeves.<br><em>Can you find a gem?</em></h1><p>On your first deal, each sleeve has a 5% chance of hiding a gem. Every gem is a song you can play.</p></header>
+<section aria-label="Your crate"><div id="sleeves"></div><p id="haul" role="status"></p><button id="reveal-all">Reveal all</button>
+<div id="result" hidden tabindex="-1"><h2 id="result-title"></h2><p id="result-odds"></p></div>
+<div id="next-crate" hidden><h3>Can you make an empty crate unlikely?</h3><div class="settings"><label>Gem chance per sleeve in the next crate <output id="rate-label" for="rate">5%</output><input id="rate" type="range" min="0" max="100" value="5"></label><button id="deal">Deal new crate</button></div><p id="empty-preview"></p></div></section>
 <section id="collection" hidden><h2>Your finds</h2><div id="finds"></div><div id="player"></div></section>
 <section id="lesson" hidden><h2>What’s the chance you find at least one gem?</h2><p id="complement"></p>
 <details><summary>Dive deeper</summary>
